@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andiamo study in Italy</title>
+<meta name="claude:search" content="A mobile-first website, in English and Hindi, for a study-in-Italy consultancy for Indian students. Students build a free Italy plan in five taps and get it as a travel ticket with course, city, yearly cost in rupees and DSU scholarship chance, then send it on WhatsApp. Includes a rupee cost calculator by city, a DSU check, universities with real campus photos, a step-by-step document checklist, honest trust promises, staged fees and FAQs for students and parents.">
+<meta name="description" content="A European degree from about ₹10 lakh a year, all in. Get your free Italy plan in 2 minutes: universities, cost in rupees and DSU scholarship chance. Free first call; pay most of our fee only after admission.">
+<meta property="og:title" content="Study in Italy from India: your free plan in 2 minutes">
+<meta property="og:description" content="Universities, cost in rupees and DSU scholarship chance for Indian students. Free first call.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Figtree:wght@400;500;600;700&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  plain-spoken guide for Indian students and parents; honest about being new; never salesy
+   IDEA   the student's own travel ticket from India to an Italian city: every plan on this page is a ticket
+   PICTURE real Florence panorama with a sample Italy ticket on it; the eligibility check prints the student's own ticket
+   COLOUR paper white and pale blue phases, ink #0f1b4d for proof, terracotta #c63d21 for the one primary action, sun yellow only for figures on ink, green only for WhatsApp
+   TYPE   Bodoni Moda (Italian, Parma) for display and ticket routes; Figtree for reading; Mukta for Hindi
+   LAYOUT phone first, one argument per screen: thesis, plan, money, universities, route, trust and fees, FAQ, final call to action */
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#0b1230);--alt:light-dark(#eef2fa,#121a3c);--card:light-dark(#ffffff,#16204a);
+--text:light-dark(#111a33,#eef1fb);--muted:light-dark(#4f5873,#b3bcd8);--line:light-dark(#dde2ee,#2a3566);
+--ink:#0f1b4d;--onink:#e7ecfb;--onmuted:#b9c3e6;--sun:#f6c444;
+--go:#c63d21;--go2:#a8331b;--blue:light-dark(#1b3fa0,#9db2ff);--wa:light-dark(#127a3f,#4cd68a);
+--okb:light-dark(#dcf3e4,#123824);--okt:light-dark(#0f3d20,#c9f0d6);--wnb:light-dark(#fff1c7,#3a2c06);--wnt:light-dark(#4d3600,#ffe29a);--erb:light-dark(#fde3d9,#3b160c);--ert:light-dark(#5e1d0b,#ffc9b6);
+--notch:var(--paper)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.6 Figtree,Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0 0 .45em;text-wrap:balance}
+h1,h2{font-family:"Bodoni Moda",Mukta,Georgia,serif;line-height:1.06;letter-spacing:-.015em}
+h1{font-size:clamp(36px,5.6vw,62px)}h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:20px;line-height:1.25}
+html[lang=hi] h1,html[lang=hi] h2{font-family:Mukta,sans-serif;font-weight:800;letter-spacing:0;line-height:1.2}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.alt{background:var(--alt);--notch:var(--alt)}
+.inkbg{background:var(--ink);color:var(--onink);--notch:var(--ink)}
+.lede{font-size:18px;color:var(--muted)}.inkbg .lede{color:var(--onmuted)}
+.small{font-size:14px;color:var(--muted)}.inkbg .small{color:var(--onmuted)}
+.src{font-size:13px;color:var(--onmuted);display:block;margin-top:4px}.src a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;font:700 17px Figtree,Mukta,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.go{background:var(--go);color:#fff}.go:hover{background:var(--go2)}
+.ghost{background:transparent;color:inherit;border-color:currentColor}
+.walink{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--wa);text-decoration:none;min-height:44px}
+.walink:hover{text-decoration:underline}.inkbg .walink,.hero .walink{color:#7fe3a8}
+.walink svg,.btn svg{width:22px;height:22px;flex:none}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;padding-inline:max(5vw,16px);max-width:1160px;margin:0 auto}
+.logo{font:700 24px "Bodoni Moda",serif;text-decoration:none;color:#fff;display:flex;gap:10px;align-items:center;flex:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:700 17px "Bodoni Moda";font-style:normal}
+.nav{display:flex;gap:20px;margin-left:auto}.nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff70;background:transparent;color:#fff;font:700 15px Mukta,Figtree,sans-serif;cursor:pointer;flex:none}
+.top .go{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.nav{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){.top .go{display:none}}
+.hero{background:var(--ink);color:var(--onink);padding:clamp(24px,4vw,56px) max(5vw,16px) 0;--notch:var(--ink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;max-width:1160px;margin:0 auto}
+.hero h1{color:#fff}.hero p{color:var(--onmuted);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:8px 0 14px}
+.deadline{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:600;color:var(--onink);border-top:1px solid #ffffff26;padding-top:14px;margin-top:4px;max-width:520px}
+.deadline b{font:700 30px "Bodoni Moda",serif;color:var(--sun);flex:none}
+.stage{position:relative;padding-bottom:30px}
+.stage img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.stage .ticket{position:absolute;left:-28px;right:28px;bottom:0;transform:rotate(-1.5deg)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.stage .ticket{left:12px;right:12px}}
+.proof{max-width:1160px;margin:clamp(28px,4vw,48px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:1px solid #ffffff26}
+.proof div{padding:18px 0 26px}
+.proof b{display:block;font:700 clamp(24px,2.6vw,32px) "Bodoni Moda",serif;color:var(--sun);white-space:nowrap}
+.proof span{display:block;font-size:15px;color:var(--onink)}
+@media(max-width:700px){.proof{grid-template-columns:minmax(0,1fr)}.proof div{padding:14px 0;border-bottom:1px solid #ffffff1a}.proof div:last-child{border:0;padding-bottom:24px}}
+/* signature: the ticket */
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 104px;background:#fff;color:#111a33;border-radius:14px;box-shadow:0 14px 30px #050b2a40}
+.ticket .main{padding:14px 18px 16px}
+.ticket .stub{border-left:2px dashed #c6cde2;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:center;font-size:13px;color:#4f5873;position:relative}
+.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--notch)}
+.ticket .stub::before{top:-10px}.ticket .stub::after{bottom:-10px}
+.ticket .stub b{font:700 18px "Bodoni Moda",serif;color:#111a33}
+.ticket small{display:block;font-size:12px;font-weight:600;color:#5b6582}
+.route{display:flex;align-items:center;gap:10px;font:700 clamp(19px,3vw,26px) "Bodoni Moda",serif;margin:2px 0 10px;white-space:nowrap}
+.route i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#1b3fa0 0 6px,transparent 6px 11px)}
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.tf b{font-size:16px;display:block;line-height:1.3}
+.tf .hot{color:#c63d21}
+@media(max-width:420px){.ticket{grid-template-columns:minmax(0,1fr) 76px}.ticket .main{padding:12px 14px}.tf b{font-size:15px}}
+.planner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.planner{grid-template-columns:minmax(0,1fr)}}
+.quiz{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.prog{height:6px;background:var(--alt);border-radius:9px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--go);transition:width .25s}
+.qn{font-size:14px;font-weight:700;color:var(--muted)}
+.qq{font-size:23px;font-weight:700;margin:2px 0 14px;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;text-align:left;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);font:600 17px Figtree,Mukta,sans-serif;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.opt:hover{border-color:var(--blue)}.opt small{font-weight:500;color:var(--muted);font-size:14px;text-align:right}
+.qback{margin-top:12px;background:none;border:0;color:var(--muted);font:600 15px Figtree,Mukta;cursor:pointer;min-height:44px;padding:0 4px}
+.res .ticket{box-shadow:none;border:1.5px solid var(--line);--notch:var(--card)}
+.res ul{padding-left:20px;margin:8px 0 14px}.res li{margin-bottom:6px}
+.why{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.why li{display:flex;gap:12px;align-items:flex-start}
+.why .ic{width:26px;height:26px;flex:none;color:var(--blue);margin-top:2px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.cityph{border-radius:14px;overflow:hidden;position:relative;margin-bottom:14px}
+.cityph img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}
+.cityph span{position:absolute;left:10px;bottom:10px;background:#0f1b4dd9;color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:10px;max-width:calc(100% - 20px)}
+.lbl{font-weight:700;font-size:16px;margin:0 0 6px;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+.chips.wrapit{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);font:600 16px Figtree,Mukta;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:46px;cursor:pointer}.check input{width:24px;height:24px;accent-color:var(--go)}
+.rpanel{background:var(--ink);color:var(--onink);border-radius:20px;padding:22px}
+.big{font:700 clamp(42px,7vw,64px) "Bodoni Moda",serif;color:var(--sun);line-height:1;white-space:nowrap}
+.rpanel .sub{color:var(--onink);font-weight:600;margin:6px 0 16px}
+.ln{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px;margin-bottom:8px}
+.ln .t{height:10px;background:#ffffff1f;border-radius:6px}.ln .f{height:100%;background:var(--sun);border-radius:6px}.ln .v{text-align:right;white-space:nowrap}
+.vs{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff26;font-size:15px;color:var(--onmuted)}.vs b{color:var(--onink);white-space:nowrap}
+.dsu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:clamp(36px,5vw,56px);align-items:start}
+@media(max-width:860px){.dsu{grid-template-columns:minmax(0,1fr)}}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;margin-bottom:12px;align-content:end}.field label{font-weight:700;font-size:15px}
+select,input[type=text],input[type=number]{font:17px Figtree,Mukta,sans-serif;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);width:100%}
+.verdict{border-radius:14px;padding:14px 16px;font-weight:600}
+.verdict b{display:block;font-size:22px}
+.v-ok{background:var(--okb);color:var(--okt)}.v-mid{background:var(--wnb);color:var(--wnt)}.v-no{background:var(--erb);color:var(--ert)}
+.unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
+.uni{display:flex;flex-direction:column;gap:4px}
+.uni img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--alt);margin-bottom:8px}
+.uni h3{margin:0;font-size:19px}
+.meta{font-size:14px;font-weight:600;color:var(--muted)}.meta .pub{color:var(--wa)}
+.uni p{margin:0;font-size:15px;color:var(--muted)}
+.uni .fee{font-size:15px;padding-top:6px;border-top:1px solid var(--line);margin-top:6px}.uni .fee b{white-space:nowrap}
+@media(max-width:600px){.unis{gap:16px}.uni{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:start}.uni img{grid-row:1/6;aspect-ratio:1;margin:0;border-radius:12px}.uni h3{font-size:17px}.uni p{font-size:14px;line-height:1.45}.uni .fee{font-size:14px;margin-top:4px;padding-top:4px}}
+.more{display:flex;justify-content:center;margin-top:22px}
+.rprog{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 24px}
+.rprog .t{flex:1 1 220px;height:10px;background:var(--card);border:1px solid var(--line);border-radius:9px;overflow:hidden}.rprog .t i{display:block;height:100%;background:var(--wa);transition:width .25s}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step h3{margin-bottom:4px}
+.when{font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap;margin-left:6px}
+.step p{margin:0 0 6px;color:var(--muted);font-size:16px}
+.we{font-size:15px;font-weight:600;margin:0 0 10px}
+.docs{display:grid;gap:4px;border-top:1px dashed var(--line);padding-top:10px}
+.docs label{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer;min-height:36px}
+.docs input{width:20px;height:20px;accent-color:var(--wa);flex:none}
+.docs label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.gloss{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 18px}
+.gloss dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:4px 0 16px}
+@media(max-width:640px){.gloss dl{grid-template-columns:minmax(0,1fr)}}
+.gloss dt{font-weight:700}.gloss dd{margin:0;color:var(--muted);font-size:15px}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.trust{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:3px solid var(--sun);padding-left:18px}
+.note p{color:var(--onink)}
+.sig{font-weight:700;color:#fff;margin:0}
+.prom{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.prom li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.prom .ic{width:26px;height:26px;color:var(--sun);margin-top:2px}
+.prom b{display:block;color:#fff}.prom span{color:var(--onmuted);font-size:16px}
+.fhead{margin-top:clamp(40px,6vw,64px)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:#fff;color:#111a33;border-radius:16px;display:flex;flex-direction:column;--notch:var(--ink)}
+.plan .top2{padding:20px 20px 16px}
+.plan h3{font:700 24px "Bodoni Moda",serif;margin:0 0 4px}
+.plan .badge{display:inline-block;background:var(--sun);color:#111a33;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.price{font:700 36px "Bodoni Moda",serif;white-space:nowrap}.price s{font:500 17px Figtree;color:#6b7390;margin-left:6px}
+.plan ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:16px}.plan li{display:flex;gap:8px}.plan li .ic{width:20px;height:20px;color:#127a3f;flex:none;margin-top:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:2px dashed #c6cde2;margin-top:auto;position:relative}
+.split::before,.split::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--notch)}
+.split::before{left:-10px}.split::after{right:-10px}
+.split div{padding:12px 18px;font-size:14px;color:#4f5873}.split div+div{border-left:1px solid #e3e7f1}.split b{display:block;font-size:19px;color:#111a33}
+.plan .act{padding:0 16px 18px}
+.plan .act .btn{width:100%;font-size:16px}
+.plan .act .ghost{color:#111a33}
+.plan.star{outline:3px solid var(--sun)}
+.offer{margin:18px 0 4px;font-weight:600;color:var(--onink)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+@media(max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.verify div{display:flex;justify-content:space-between;gap:4px 12px;padding:11px 0;border-bottom:1px solid #ffffff1f;flex-wrap:wrap}
+.verify span{color:var(--onmuted)}
+.flags{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flags li{display:flex;gap:10px}.flags i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffffff1f;color:var(--sun);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;margin-top:2px}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.faqg{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--go);flex:none}details[open] summary::after{content:"−"}
+details p{color:var(--muted)}
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.final{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--card);color:var(--text);border-radius:20px;padding:clamp(18px,3vw,26px)}
+.form .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media(max-width:520px){.form .g2{grid-template-columns:minmax(0,1fr)}}
+.err{color:var(--ert);background:var(--erb);border-radius:10px;font-weight:600;font-size:15px;display:none;margin-bottom:10px;padding:10px 12px}
+.err.on{display:block}
+.reach{display:grid;gap:6px;margin:20px 0 6px;font-weight:600}
+.live{margin-top:24px;padding-top:18px;border-top:1px solid #ffffff26}
+footer{background:#08102e;color:#b9c3e6;padding:34px max(5vw,16px) 110px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff;text-decoration:underline}
+@media(max-width:720px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+.credits{border:0}.credits summary{font-size:15px;color:#fff;padding:8px 0;font-weight:600}.credits summary::after{color:var(--sun)}.credits ol{font-size:13px;padding-left:20px;margin:6px 0 0;columns:2 280px}.credits li{margin-bottom:4px;break-inside:avoid}.credits a{display:inline;padding:0;text-decoration:underline}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 18px #0002}
+.mbar .go{flex:1;min-height:52px}
+.mbar.off{transform:translateY(110%)}.mbar{transition:transform .2s}
+.mbar .wab{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--wa);flex:none}
+.mbar .wab svg{width:26px;height:26px}
+@media(max-width:700px){.mbar{display:flex}}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100% - 24px));width:100%;background:var(--card);color:var(--text)}
+dialog::backdrop{background:#050b2aa6}
+.dlg{padding:22px}.dlg h3{font:700 24px "Bodoni Moda",serif}
+.upi{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--alt);border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;font-size:18px}
+.upi button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);font:700 15px Figtree;cursor:pointer}
+.dlg ol{padding-left:20px}.dlg li{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i,.rprog .t i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M8 5c5 0 5 8 0 8h-1l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-11a6 6 0 0 1 12 0c0 5.7-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home"><i>A</i>Andiamo</a>
+    <nav class="nav" aria-label="Sections"><a href="#money">Costs</a><a href="#unis">Universities</a><a href="#route">Steps</a><a href="#trust">Why trust us</a><a href="#faq">FAQ</a></nav>
+    <button class="lang" id="lang" type="button" lang="hi">हिंदी</button>
+    <a class="btn go" href="#plan">Get my free plan</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hgrid">
+    <div>
+      <h1>A European degree from about ₹10 lakh a year, all in</h1>
+      <p>Italy's public universities charge by family income, and the DSU scholarship can cut the cost further. Find out in 2 minutes if you qualify, where you could study and what it will cost you.</p>
+      <div class="cta"><a class="btn go" href="#plan">Get my free Italy plan</a><a class="walink js-wa" href="#final"><svg><use href="#wa"/></svg>or chat on WhatsApp</a></div>
+      <div class="deadline"><b id="cdays">–</b><span id="ctext">days until 31 January 2027, when several universities close their first round for September 2027.</span></div>
+    </div>
+    <div class="stage">
+      <img src="img/hero.webp" alt="Florence seen from Piazzale Michelangelo, with the cathedral dome above the city" width="1280" height="620" fetchpriority="high">
+      <div class="ticket" role="group" aria-label="Example Italy plan ticket">
+        <div class="main"><small>Example plan</small><div class="route">INDIA <i></i> FLORENCE</div>
+          <div class="tf"><div><small>Course</small><b>Master's, Architecture</b></div><div><small>Cost a year</small><b class="hot">about ₹12.8 lakh</b></div><div><small>University</small><b>University of Florence</b></div><div><small>DSU chance</small><b>Good</b></div></div></div>
+        <div class="stub"><small>Intake</small><b>Sep 2027</b><small>Public</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="proof">
+    <div><b>₹16k – 4 lakh</b><span>yearly tuition at most public universities, set by family income</span><span class="src">Source: <a href="https://studyinitaly.esteri.it" rel="noopener">Study in Italy, Government of Italy</a></span></div>
+    <div><b>up to ₹7 lakh+</b><span>DSU scholarship a year, plus free tuition, for eligible families</span><span class="src">Source: regional DSU calls, via <a href="https://studyinitaly.esteri.it" rel="noopener">Study in Italy</a></span></div>
+    <div><b>₹10.2 lakh</b><span>(€10,180) a year in funds to show for the student visa</span><span class="src">Source: <a href="https://consmumbai.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/study-in-italy/" rel="noopener">Consulate of Italy, Mumbai</a></span></div>
+  </div>
+</section>
+
+<section class="band" id="plan"><div class="wrap planner">
+  <div>
+    <h2>Your free Italy plan in 2 minutes</h2>
+    <p class="lede">Five taps. No sign-up. You get your plan as a ticket, ready to send to us on WhatsApp.</p>
+    <ul class="why">
+      <li><svg class="ic"><use href="#pin"/></svg><span><b>Where you fit:</b> the universities that suit your marks and subject.</span></li>
+      <li><svg class="ic"><use href="#rupee"/></svg><span><b>What it costs:</b> your yearly cost in rupees, with and without DSU.</span></li>
+      <li><svg class="ic"><use href="#doc"/></svg><span><b>What to do next:</b> the first steps for your profile, such as IELTS or IMAT.</span></li>
+    </ul>
+  </div>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<section class="band alt" id="money"><div class="wrap">
+  <h2>What it will really cost, month by month</h2>
+  <p class="lede">Pick a city. Everything is in rupees, at ₹100 to the euro. Public tuition is shown for a typical middle-income family.</p>
+  <div class="calc">
+    <div class="panel">
+      <div class="cityph"><img id="cimg" src="img/city-turin.webp" alt="Turin, Italy" width="600" height="450"><span id="ccap"></span></div>
+      <span class="lbl" id="lcc">City</span>
+      <div class="chips" id="ccity" role="group" aria-labelledby="lcc"></div>
+      <span class="lbl" id="ltype">University</span>
+      <div class="chips wrapit" id="ctype" role="group" aria-labelledby="ltype"><button class="chip" data-v="pub" aria-pressed="true" type="button">Public</button><button class="chip" data-v="pri" aria-pressed="false" type="button">Private</button></div>
+      <span class="lbl" id="lhouse">Where you live</span>
+      <div class="chips wrapit" id="chouse" role="group" aria-labelledby="lhouse"><button class="chip" data-v="shared" aria-pressed="true" type="button">Shared flat</button><button class="chip" data-v="res" aria-pressed="false" type="button">Student hostel</button><button class="chip" data-v="single" aria-pressed="false" type="button">Own studio</button></div>
+      <label class="check"><input type="checkbox" id="cdsu"><span>I get the full DSU scholarship</span></label>
+    </div>
+    <div class="rpanel" aria-live="polite">
+      <div style="font-weight:600">Your cost per month</div>
+      <div class="big" id="cmon">₹0</div>
+      <div class="sub" id="cyear"></div>
+      <div id="clines"></div>
+      <div class="vs">The same year of a master's, tuition and living: <b>UK about ₹40 lakh</b>, <b>USA about ₹55 lakh</b>, <b>Germany about ₹13 lakh</b>. Typical totals, rounded.</div>
+    </div>
+  </div>
+  <div class="dsu" id="dsu">
+    <div>
+      <h2 style="font-size:clamp(26px,3vw,36px)">The DSU scholarship, in plain words</h2>
+      <p>It is based on <b>family income and property, not marks</b>. Eligible students get free tuition, often a hostel room and meals, and cash of up to about ₹7 lakh a year.</p>
+      <p>You apply between July and September, after admission. The hard part is the income papers from India, translated and attested on time. That is where we help most.</p>
+      <p class="small">Regions use a family figure called ISEE, with a limit usually near ₹27 lakh (€27,000). This check is a rough guide.</p>
+    </div>
+    <div class="panel">
+      <h3>Quick DSU check</h3>
+      <div class="g3">
+        <div class="field"><label for="dinc">Family income a year (₹ lakh)</label><input id="dinc" type="number" inputmode="decimal" min="0" step="0.5" value="8"></div>
+        <div class="field"><label for="dass">Savings and property (₹ lakh)</label><input id="dass" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+        <div class="field"><label for="dmem">People in family</label><select id="dmem"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></div>
+      </div>
+      <div class="verdict" id="dout" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="unis"><div class="wrap">
+  <h2>Universities Indian students choose</h2>
+  <p class="lede">Real campuses and the usual yearly tuition for non-EU students.</p>
+  <div class="chips" id="fl" role="group" aria-label="Filter by subject">
+    <button class="chip" data-f="all" aria-pressed="true" type="button">All</button>
+    <button class="chip" data-f="eng" aria-pressed="false" type="button">Engineering & IT</button>
+    <button class="chip" data-f="bus" aria-pressed="false" type="button">Business</button>
+    <button class="chip" data-f="des" aria-pressed="false" type="button">Design</button>
+    <button class="chip" data-f="med" aria-pressed="false" type="button">Medicine</button>
+    <button class="chip" data-f="sci" aria-pressed="false" type="button">Science & arts</button>
+  </div>
+  <div class="unis" id="ulist"></div>
+  <div class="more"><button class="btn ghost" id="umore" type="button">Show all universities</button></div>
+  <p class="small" style="margin-top:14px">Public fees depend on family income, and DSU winners usually pay none. Always confirm on the university's own website.</p>
+</div></section>
+
+<section class="band alt" id="route"><div class="wrap">
+  <h2>Six steps from India to Italy, and what we do in each</h2>
+  <p class="lede">Start 10 to 12 months before you fly. Tick documents as you get them; your ticks stay saved on this phone.</p>
+  <div class="rprog"><div class="t"><i id="rbar"></i></div><b id="rnum">0 of 16 ready</b><a class="walink" id="rwa" href="#final"><svg><use href="#wa"/></svg>Get help with the rest</a></div>
+  <ol class="steps" id="steps"></ol>
+  <details class="gloss"><summary>Words you will hear, in one line each</summary><dl id="gl"></dl></details>
+</div></section>
+
+<section class="band inkbg" id="trust"><div class="wrap">
+  <div class="trust">
+    <div>
+      <h2 style="color:#fff">Why trust a new consultancy?</h2>
+      <p class="lede">We are new and we say so. Instead of reviews we cannot show yet, here is what we promise in writing.</p>
+      <div class="note">
+        <p>We started Andiamo because students kept telling us the same story: high fees, hidden charges and being pushed to costly private colleges. Italy's public universities are some of the best value in Europe, and the process is manageable with the right help.</p>
+        <p>We take a small first batch so that I handle every file myself. If Italy is not right for you, I will tell you on the first call, for free.</p>
+        <p class="sig">Founder, Andiamo</p>
+        <p class="small">Sample note: add the founder's real name, photo and story.</p>
+      </div>
+    </div>
+    <ul class="prom">
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Free call before any payment</b><span>20 minutes on video or phone. Ask anything.</span></div></li>
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Pay most of our fee after admission</b><span>A small start fee first. The rest only when your offer letter arrives.</span></div></li>
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Start fee back if no admission</b><span>If no university on your agreed list admits you, we return it.</span></div></li>
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Fees in a signed agreement</b><span>Every service and every rupee, before you pay.</span></div></li>
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Your accounts stay yours</b><span>Every portal in your name and email. You see what we submit.</span></div></li>
+      <li><svg class="ic"><use href="#ck"/></svg><div><b>Official sources with every deadline</b><span>We send the university or embassy link, not just our word.</span></div></li>
+    </ul>
+  </div>
+
+  <div class="fhead" id="fees"><h2 style="color:#fff;font-size:clamp(26px,3vw,36px)">Our fees: a small start, the rest after admission</h2></div>
+  <div class="plans" id="plans"></div>
+  <p class="offer">Founding batch: the first 30 students for September 2027 get 20% off. University, visa, translation and travel costs are paid directly by you.</p>
+  <p class="small">Sample prices, offer and policies: confirm before sharing.</p>
+
+  <div class="cols2">
+    <div>
+      <h3 style="color:#fff">Check us before you pay</h3>
+      <div class="verify">
+        <div><b>Registered business</b><span>Udyam and GST numbers on request</span></div>
+        <div><b>Office</b><span>Visit us, or meet on video</span></div>
+        <div><b>Founder on LinkedIn</b><span>Real name, real profile</span></div>
+        <div><b>Payments</b><span>Only to the company account, with a receipt</span></div>
+      </div>
+      <p class="small" style="margin-top:8px">Sample details: add registration numbers, address and LinkedIn link.</p>
+    </div>
+    <div>
+      <h3 style="color:#fff">How to spot a fake consultant</h3>
+      <ul class="flags">
+        <li><i>!</i><span>They promise a "100% visa guarantee". Only the embassy decides.</span></li>
+        <li><i>!</i><span>They want the full fee before you have any admission.</span></li>
+        <li><i>!</i><span>They keep your portal passwords or apply with their own email.</span></li>
+        <li><i>!</i><span>They push one private college and never show public options.</span></li>
+        <li><i>!</i><span>They ask for cash or payment to a personal account.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap faqg">
+  <div>
+    <h2>Questions students and parents ask</h2>
+    <div class="chips wrapit" id="fqf" role="group" aria-label="Show questions for"><button class="chip" data-g="s" aria-pressed="true" type="button">Students</button><button class="chip" data-g="p" aria-pressed="false" type="button">Parents</button></div>
+    <a class="walink js-wa" href="#final"><svg><use href="#wa"/></svg>Ask us on WhatsApp</a>
+  </div>
+  <div id="faql"></div>
+</div></section>
+
+<section class="band inkbg" id="final"><div class="wrap final">
+  <div>
+    <h2 style="color:#fff">Start with your free plan, or talk to us</h2>
+    <p class="lede">Most students start with the 2-minute plan. If you would rather talk first, send your details on WhatsApp and we reply within one working day.</p>
+    <a class="btn go" href="#plan">Get my free Italy plan</a>
+    <div class="reach"><span id="wanum">WhatsApp +91 98765 43210</span><span>hello@andiamo-study.in</span><span>Mon to Sat, 10am to 7pm IST, in Hindi and English</span></div>
+    <p class="small">Sample contact details.</p>
+    <div class="live"><b style="color:#fff">Not ready to talk? Join the free Sunday live session.</b><p class="small" style="margin:4px 0 6px">7pm IST on Google Meet: costs, DSU, visa and your questions. Parents welcome. Sample time.</p><a class="walink" id="livewa" href="#final"><svg><use href="#wa"/></svg>Reserve my free seat</a></div>
+  </div>
+  <form class="form" id="lead" novalidate>
+    <h3>Send your details on WhatsApp</h3>
+    <div class="g2">
+      <div class="field"><label for="lname">Your name</label><input id="lname" type="text" autocomplete="name" required aria-describedby="lerr"></div>
+      <div class="field"><label for="lcity">Your city</label><input id="lcity" type="text" autocomplete="address-level2"></div>
+      <div class="field"><label for="llevel">I want to study</label><select id="llevel"><option>Master's</option><option>Bachelor's</option><option>Medicine (MBBS)</option></select></div>
+      <div class="field"><label for="lfield">Subject</label><select id="lfield"><option>Engineering & IT</option><option>Business</option><option>Design</option><option>Science & arts</option><option>Medicine</option></select></div>
+      <div class="field"><label for="lintake">When</label><select id="lintake"><option>September 2027</option><option>February 2028</option><option>September 2028</option></select></div>
+      <div class="field"><label for="lwho">I am</label><select id="lwho"><option>The student</option><option>A parent</option></select></div>
+    </div>
+    <div class="err" id="lerr" role="alert"></div>
+    <a class="btn ghost" id="lsend" href="#final" style="width:100%;color:var(--wa)"><svg><use href="#wa"/></svg>Send on WhatsApp</a>
+  </form>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#home"><i>A</i>Andiamo</a><p style="margin-top:10px;max-width:40ch">Study in Italy help for Indian students: admissions, DSU scholarship, visa and arrival.</p></div>
+    <div><b>On this page</b><a href="#plan">Free Italy plan</a><a href="#money">Cost calculator</a><a href="#route">Steps and checklist</a><a href="#faq">FAQ</a></div>
+    <div><b>Official links</b><a href="https://www.universitaly.it" rel="noopener">Universitaly</a><a href="https://studyinitaly.esteri.it" rel="noopener">Study in Italy</a><a href="https://vistoperitalia.esteri.it" rel="noopener">Visa for Italy</a></div>
+  </div>
+  <details class="credits wrap" style="margin-top:24px"><summary>Photo credits</summary><ol id="credits"></ol></details>
+</footer>
+
+<div class="mbar"><a class="btn go" href="#plan">Get my free plan</a><a class="wab js-wa" href="#final" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a></div>
+
+<dialog id="paydlg" aria-labelledby="ptitle"><div class="dlg">
+  <h3 id="ptitle">Start fee</h3>
+  <p style="margin:0">Amount: <b id="pamt"></b></p>
+  <div class="upi"><span id="pupi">andiamo@upi</span><button id="pcopy" type="button">Copy UPI ID</button></div>
+  <ol><li>Have your free call first.</li><li>Pay with any UPI app (GPay, PhonePe, Paytm) to the ID above.</li><li>Send the screenshot on WhatsApp. We send a receipt and your signed fee agreement.</li></ol>
+  <p class="small">Sample UPI ID. Payments go only to the company account.</p>
+  <div class="cta" style="margin:0"><a class="btn go" id="pwa" href="#final"><svg><use href="#wa"/></svg>Send screenshot</a><button class="btn ghost" id="pclose" type="button">Close</button></div>
+</div></dialog>
+
+<script>
+{
+const WA='919876543210',RATE=100;
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const inr=e=>{const v=e*RATE;return v>=1e5?'₹'+(+(v/1e5).toFixed(1))+' lakh':v>=1e3?'₹'+Math.round(v/1e3)+'k':'₹'+fmt(v)};
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const isHi=()=>document.documentElement.lang==='hi';
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=waLink("Hi Andiamo, I'm planning to study in Italy. Can I book a free call?");a.rel='noopener'});
+
+{const n=new Date(),t=new Date(2027,0,31),d=Math.ceil((t-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+ if(d>0)$('#cdays').textContent=d;else $('.deadline').style.display='none';}
+
+const U=[
+["polimi","Politecnico di Milano","Milan","Public","eng des",[160,3900],"Top 150 in the world. Best for engineering, architecture and design."],
+["polito","Politecnico di Torino","Turin","Public","eng des",[160,2600],"Many engineering degrees in English, and cheaper to live than Milan."],
+["unibo","University of Bologna","Bologna","Public","eng bus sci med",[160,3000],"The oldest university in the world, founded in 1088. Many English courses."],
+["sapienza","Sapienza University of Rome","Rome","Public","eng sci med",[160,2900],"Italy's biggest university. English medicine through the IMAT exam."],
+["unipd","University of Padova","Padua","Public","eng sci med bus",[190,2700],"Strong in data science and medicine. A friendly student town."],
+["unimi","University of Milan","Milan","Public","sci med bus",[160,4000],"Leading in life sciences, data science and economics."],
+["unipi","University of Pisa","Pisa","Public","eng sci",[160,2400],"Strong in computer science and engineering. Low living costs."],
+["unitn","University of Trento","Trento","Public","eng sci",[160,2800],"Small and highly ranked. Known for computer science and AI."],
+["unipv","University of Pavia","Pavia","Public","med sci",[160,4000],"Historic campus with English medicine through IMAT."],
+["unifi","University of Florence","Florence","Public","des sci",[160,2500],"Architecture, design and arts in a beautiful city."],
+["unina","University of Naples Federico II","Naples","Public","eng sci med",[160,2900],"Engineering and medicine with the lowest living costs."],
+["bocconi","Bocconi University","Milan","Private","bus",[14000,16500],"Top business school in Europe, with merit scholarships."],
+["luiss","LUISS Guido Carli","Rome","Private","bus",[13000,15000],"Business, economics, law and politics."],
+["cattolica","Università Cattolica","Milan","Private","bus med",[9000,14000],"Business, economics and English medicine."],
+["humanitas","Humanitas University","Milan","Private","med",[20000,20000],"Medical school inside a research hospital."],
+["naba","NABA and IED","Milan","Private","des",[15000,22000],"Private design schools for fashion and product design."]];
+const C={Milan:[650,900,450,300,90,'img/city-milan.webp','Milan: jobs, fashion, biggest Indian community'],Rome:[550,800,420,280,80,'img/sapienza.webp','Rome: big universities, large Indian community'],Bologna:[480,700,380,270,75,'img/unibo.webp',"Bologna: Italy's top student city"],Turin:[420,620,330,260,70,'img/city-turin.webp','Turin: engineering city, lower costs'],Padua:[420,620,330,260,70,'img/unipd.webp','Padua: calm student town near Venice'],Florence:[500,720,380,280,75,'img/hero.webp','Florence: art, design and architecture'],Pisa:[400,580,300,250,65,'img/unipi.webp','Pisa: small, cheap, strong in computing'],Naples:[350,520,280,240,60,'img/unina.webp','Naples: lowest living costs, by the sea']};
+
+let UF='all',UALL=false;
+const card=u=>`<article class="uni"><img src="img/${u[0]}.webp" alt="${u[1]} campus" loading="lazy" width="720" height="450"><h3>${u[1]}</h3><div class="meta"><span class="${u[3]==='Public'?'pub':''}">${u[3]}</span> · ${u[2]}</div><p>${u[6]}</p><div class="fee">Tuition a year: <b>${u[5][0]===u[5][1]?'about '+inr(u[5][0]):inr(u[5][0])+' – '+inr(u[5][1]).slice(1)}</b></div></article>`;
+const renderU=()=>{const list=U.filter(u=>UF==='all'||u[4].includes(UF));const show=UALL?list:list.slice(0,6);
+ $('#ulist').innerHTML=show.map(card).join('');$('#umore').parentElement.style.display=list.length>6&&!UALL?'flex':'none';$('#umore').textContent=isHi()?`सभी ${list.length} यूनिवर्सिटी देखें`:`Show all ${list.length} universities`};
+$('#fl').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;UF=c.dataset.f;UALL=false;$('#fl').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderU()});
+$('#umore').addEventListener('click',()=>{UALL=true;renderU()});
+renderU();
+
+const S={city:'Turin',type:'pub',house:'shared'};
+$('#ccity').innerHTML=['Turin',...Object.keys(C).filter(k=>k!=='Turin')].map(k=>`<button class="chip" type="button" data-v="${k}" aria-pressed="${k==='Turin'}">${k}</button>`).join('');
+const seg=(id,key)=>$(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S[key]=c.dataset.v;$(id).querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));calc()});
+seg('#ccity','city');seg('#ctype','type');seg('#chouse','house');
+const calc=()=>{
+  const c=C[S.city],dsu=$('#cdsu').checked;
+  if(!$('#cimg').src.endsWith(c[5])){$('#cimg').src=c[5];$('#cimg').alt=S.city+', Italy'}$('#ccap').textContent=c[6];
+  const rent=S.house==='shared'?c[0]:S.house==='single'?c[1]:c[2];
+  let tui=(S.type==='pub'?1500:14000)/12;if(dsu&&S.type==='pub')tui=0;
+  const parts=[['Tuition',tui],['Rent',rent],['Food',c[3]],['Travel and phone',c[4]+50],['Visa and insurance',450/12]];
+  const tot=parts.reduce((a,p)=>a+p[1],0),grant=dsu?7000/12:0,net=Math.max(tot-grant,0);
+  const show=dsu?parts.concat([['DSU cash grant',-grant]]):parts,m=Math.max(...parts.map(p=>p[1]));
+  $('#cmon').textContent='₹'+fmt(net*RATE);
+  $('#cyear').textContent=(isHi()?'लगभग '+inr(net*12)+' सालाना':'About '+inr(net*12)+' a year')+(dsu&&S.type==='pri'?(isHi()?'। DSU फीस माफ़ी मुख्यतः सरकारी यूनिवर्सिटी में होती है।':'. DSU tuition waivers are mainly for public universities.'):'');
+  $('#clines').innerHTML=show.map(([n,v])=>`<div class="ln"><span>${n}</span><div class="t"><div class="f" style="width:${Math.max(0,v)/m*100}%"></div></div><span class="v">${v<0?'−':''}₹${fmt(Math.abs(v)*RATE)}</span></div>`).join('');
+};
+$('#cdsu').addEventListener('change',calc);calc();
+
+const SC=[1,1.57,2.04,2.46,2.85];
+const dsuCheck=()=>{const inc=+$('#dinc').value||0,ass=+$('#dass').value||0,n=+$('#dmem').value;
+  const v=(inc*1e5/RATE+.2*ass*1e5/RATE)/SC[n-1],o=$('#dout');let c,h,t;
+  if(v<=20000){c='v-ok';h='Strong chance';t='Your family figure looks well inside most limits.'}
+  else if(v<=27000){c='v-mid';h='Possible';t='You are close to the usual limit. Your exact papers decide it.'}
+  else{c='v-no';h='Unlikely';t='You look above most limits. University merit scholarships may suit you better.'}
+  o.className='verdict '+c;o.innerHTML=`<b>${h}</b>Estimated ISEE about ${inr(v)}. ${t}`};
+['#dinc','#dass','#dmem'].forEach(i=>$(i).addEventListener('input',dsuCheck));dsuCheck();
+
+const Q=[
+ {k:'level',q:'What do you want to study?',o:[['bach',"Bachelor's degree","after 12th"],['mast',"Master's degree","after graduation"],['med','Medicine (MBBS)','after 12th, with IMAT exam']]},
+ {k:'field',q:'Which subject?',skip:a=>a.level==='med',o:[['eng','Engineering, IT or data'],['bus','Business, management or economics'],['des','Design or architecture'],['sci','Science, arts or social science']]},
+ {k:'marks',q:'Your marks in your last exam?',o:[['hi','75% or more','or CGPA 7.5+'],['mid','60 to 75%','or CGPA 6 to 7.5'],['lo','Below 60%','or CGPA below 6']]},
+ {k:'eng',q:'Your English test?',o:[['ielts','IELTS 6 or more','or TOEFL, PTE, Duolingo'],['plan','Not taken yet','planning to take it'],['moi','No test','studied in English medium']]},
+ {k:'inc',q:"Your family's yearly income?",o:[['a','Below ₹5 lakh'],['b','₹5 to 15 lakh'],['c','₹15 to 30 lakh'],['d','Above ₹30 lakh']]}];
+let A={},qi=0;
+const steps=()=>Q.filter(x=>!x.skip||!x.skip(A)),quiz=$('#quiz');
+const drawQ=()=>{const st=steps();if(qi>=st.length)return drawR();const x=st[qi];
+  quiz.innerHTML=`<div class="prog"><i style="width:${qi/st.length*100}%"></i></div><div class="qn">${isHi()?`सवाल ${qi+1} / ${st.length}`:`Question ${qi+1} of ${st.length}`}</div><div class="qq">${x.q}</div><div class="opts">${x.o.map(o=>`<button class="opt" data-v="${o[0]}" type="button"><span>${o[1]}</span>${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div>${qi>0?'<button class="qback" type="button" id="qb">← Back</button>':''}`};
+let started=false;
+quiz.addEventListener('click',e=>{const o=e.target.closest('.opt');
+  if(o){const x=steps()[qi];A[x.k]=o.dataset.v;if(x.k==='level'&&o.dataset.v==='med')A.field='med';qi++;started=true;drawQ();quiz.querySelector('button')?.focus({preventScroll:true});return}
+  if(e.target.closest('#qb')){qi=Math.max(0,qi-1);drawQ();return}
+  if(e.target.closest('#qr')){A={};qi=0;drawQ();quiz.scrollIntoView({block:'start'})}});
+const LV={bach:"Bachelor's",mast:"Master's",med:'Medicine (MBBS)'},FL={eng:'Engineering & IT',bus:'Business',des:'Design',sci:'Science & arts',med:'Medicine'};
+const drawR=()=>{
+  const f=A.field,rich=A.inc==='d';
+  let pool=U.filter(u=>u[4].includes(f)&&(rich||u[3]==='Public'));if(!pool.length)pool=U.filter(u=>u[4].includes(f));
+  const top=pool[0],city=C[top[2]]?top[2]:'Milan';
+  const fit={hi:['Strong fit','Your marks suit most public universities, including the top ones.'],mid:['Good fit','Many public universities will consider you. We pick the ones where you are strongest.'],lo:['Possible fit','Some good universities still accept you. Choosing carefully matters a lot.']}[A.marks];
+  const dsu={a:'High',b:'Good',c:'Possible',d:'Low'}[A.inc];
+  const tuition={a:200,b:1500,c:3000,d:top[3]==='Private'?top[5][0]:4000}[A.inc];
+  const cm=C[city],living=(cm[0]+cm[3]+cm[4]+50)*12+450,yr=tuition+living,withD=(A.inc==='a'||A.inc==='b')?Math.max(living-7000,0):null;
+  const course=A.level==='med'?LV.med:LV[A.level]+', '+FL[f];
+  const todo=[];
+  if(A.level==='med')todo.push('Prepare for the IMAT entrance exam: start 4 to 6 months before.');
+  if(A.eng==='plan')todo.push('Book IELTS early: most applications need the score between January and April.');
+  if(A.eng==='moi')todo.push('Some universities accept an English-medium letter instead of IELTS. We shortlist those for you.');
+  if(A.level==='mast')todo.push("A 3-year Indian degree is accepted by most Italian universities for a master's.");
+  todo.push('Apply in the first rounds (January to April) for the best chance and DSU timing.');
+  const also=pool.slice(1,4).map(u=>u[1]).join(', ');
+  const sum=`Hi Andiamo, here is my Italy plan from your website.\nCourse: ${course}\nFit: ${fit[0]}\nFirst choice: ${top[1]}, ${city}\nCost: about ${inr(yr)} a year${withD!==null?` (with DSU about ${inr(withD)})`:''}\nDSU chance: ${dsu}\nPlease book my free call.`;
+  quiz.innerHTML=`<div class="res"><div class="qn">${isHi()?'आपका प्लान':'Your plan'}</div><h3 style="font:700 28px 'Bodoni Moda',Mukta,serif;margin:2px 0 6px">${fit[0]+' for Italy'}</h3><p style="margin:0 0 14px;color:var(--muted)">${fit[1]}</p>
+  <div class="ticket"><div class="main"><small>${isHi()?'आपका इटली टिकट':'Your Italy ticket'}</small><div class="route">INDIA <i></i> ${city.toUpperCase()}</div>
+   <div class="tf"><div><small>Course</small><b>${course}</b></div><div><small>Cost a year</small><b class="hot">about ${inr(yr)}</b>${withD!==null?`<small>with full DSU: about ${inr(withD)}</small>`:''}</div><div><small>University</small><b>${top[1]}</b></div><div><small>DSU chance</small><b>${dsu}</b></div></div></div>
+   <div class="stub"><small>Intake</small><b>Sep 2027</b><small>${top[3]}</small></div></div>
+  ${also?`<p class="small" style="margin:12px 0 0">Also worth a look: ${also}.</p>`:''}
+  <b style="display:block;margin-top:14px">Your next steps</b><ul>${todo.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <div class="cta" style="margin:0"><a class="btn go" href="${waLink(sum)}" rel="noopener"><svg><use href="#wa"/></svg>Send my plan on WhatsApp</a><button class="qback" id="qr" type="button" style="margin:0">Start again</button></div>
+  <p class="small" style="margin:8px 0 0">A rough guide based on typical rules. Your free call gives you an exact plan.</p></div>`;
+};
+drawQ();
+
+const ST=[
+ ['Free call and shortlist','Oct–Dec','We look at your marks, budget and goals.','We give you 6 to 8 good-fit courses and your deadline calendar.',['Passport valid for 2+ years','10th and 12th marksheets','Degree certificate and transcripts']],
+ ['Apply to universities','Jan–Apr','Each university has its own website, documents and rounds.','We write and check your SOP and CV and upload everything with you.',['English test score or English-medium letter','CV and statement of purpose (SOP)','Two recommendation letters']],
+ ['Admission and Universitaly','Mar–Jul','Accept an offer, then pre-register on the Universitaly website.','We fill the Universitaly form and track it until it is approved.',['Admission letter received','Universitaly pre-enrolment done']],
+ ['Degree check and DSU','Jun–Sep','Your degree is verified (DOV or CIMEA) and you apply for DSU.','We prepare income papers, translations and attestation on time.',['DOV or CIMEA degree check','DSU income and property papers']],
+ ['Student visa','Jun–Aug','Book VFS with funds, housing and insurance papers.','We check every page and give you a mock visa interview.',['Proof of funds (about ₹10.2 lakh)','Housing and health insurance','Visa appointment booked at VFS']],
+ ['Fly and settle in','Sep','Get your tax code and apply for your stay permit within 8 days.','We help with housing, SIM, bank and your first week.',['Codice fiscale (tax code)','Stay permit applied within 8 days']]];
+const DOCS=ST.flatMap(s=>s[4]);
+let done=[];try{done=JSON.parse(localStorage.getItem('andiamo-docs')||'[]')}catch(_){}
+let di=0;
+$('#steps').innerHTML=ST.map((s,i)=>`<li class="step"><h3>${i+1}. ${s[0]}<span class="when">${s[1]}</span></h3><p>${s[2]}</p><p class="we">We: ${s[3]}</p><div class="docs">${s[4].map(d=>{const k=di++;return `<label><input type="checkbox" data-i="${k}" ${done.includes(k)?'checked':''}><span>${d}</span></label>`}).join('')}</div></li>`).join('');
+const rUpd=()=>{const n=done.length;$('#rbar').style.width=n/DOCS.length*100+'%';$('#rnum').textContent=isHi()?`${DOCS.length} में से ${n} तैयार`:`${n} of ${DOCS.length} ready`;
+  const left=DOCS.filter((_,i)=>!done.includes(i));$('#rwa').href=waLink(`Hi Andiamo, I have ${n} of ${DOCS.length} items ready on my Italy checklist. I need help with: ${left.slice(0,4).join('; ')}${left.length>4?' and more':''}.`);$('#rwa').rel='noopener'};
+$('#steps').addEventListener('change',e=>{const i=+e.target.dataset.i;done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem('andiamo-docs',JSON.stringify(done))}catch(_){}rUpd()});
+rUpd();
+const W=[['Universitaly','The government website where every non-EU student pre-registers before the visa.'],['DSU','The regional scholarship based on family income: tuition, cash, room and meals.'],['ISEE (parificato)','Your family income and property figure, from Indian papers, used for DSU and fees.'],['DOV','Declaration of Value: the embassy confirms your Indian degree is valid.'],['CIMEA','An online degree check that many universities accept instead of DOV.'],['IMAT','The entrance exam for English medicine at public universities.'],['Codice fiscale','Your Italian tax code, needed for a SIM, bank account and rent.'],['Permesso di soggiorno','Your stay permit. Apply at the post office within 8 days of arriving.']];
+$('#gl').innerHTML=W.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('');
+
+const P=[
+ {n:'Guidance',p:9999,start:7999,items:['1-hour planning session','Shortlist of 6 to 8 courses','Deadline calendar','SOP and CV review']},
+ {n:'Complete admission',p:49999,start:9999,star:true,items:['Everything in Guidance','Applications to up to 6 universities','Universitaly, DOV or CIMEA','DSU scholarship file','Visa file check and mock interview']},
+ {n:'Admission plus landing',p:69999,start:9999,items:['Everything in Complete','Verified housing before you fly','Session for parents before departure','Stay permit and first-week help']}];
+$('#plans').innerHTML=P.map((x,i)=>{const fp=Math.round(x.p*.8/100)*100-1,rest=fp-x.start;return `<article class="plan ${x.star?'star':''}"><div class="top2">${x.star?'<span class="badge">Most chosen</span>':''}<h3>${x.n}</h3><div class="price">₹${fmt(fp)}<s>₹${fmt(x.p)}</s></div><ul>${x.items.map(t=>`<li><svg class="ic"><use href="#ck"/></svg><span>${t}</span></li>`).join('')}</ul></div>
+ <div class="split"><div>${rest>0?'Now':'One payment'}<b>₹${fmt(x.start)}</b></div><div>${rest>0?'After admission':'Then'}<b>${rest>0?'₹'+fmt(rest):'Nothing more'}</b></div></div>
+ <div class="act"><button class="btn ${x.star?'go':'ghost'}" data-p="${i}" type="button">Pay ₹${fmt(x.start)} after your free call</button></div></article>`}).join('');
+const dlg=$('#paydlg');let lastBtn=null;
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;lastBtn=b;const x=P[+b.dataset.p];
+  $('#ptitle').textContent=x.n+': start fee';$('#pamt').textContent='₹'+fmt(x.start);$('#pwa').href=waLink(`Hi Andiamo, I have paid ₹${fmt(x.start)} for the ${x.n} plan. Screenshot attached.`);$('#pwa').rel='noopener';
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');$('#pcopy').focus()});
+const closeD=()=>{dlg.close?dlg.close():dlg.removeAttribute('open');lastBtn?.focus()};
+$('#pclose').addEventListener('click',closeD);
+$('#pcopy').addEventListener('click',async()=>{const b=$('#pcopy');try{await navigator.clipboard.writeText($('#pupi').textContent);b.textContent='Copied'}catch(_){b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent='Copy UPI ID',2000)});
+
+const FQ=[
+ ['s',"Is a 3-year Indian degree enough for a master's?","Yes, for most Italian universities. A few courses ask for 4 years or extra credits, and we tell you which ones."],
+ ['s','Do I need IELTS?','Most English courses ask for IELTS 6 to 6.5, or TOEFL, PTE or Duolingo. Some accept an English-medium letter from your college.'],
+ ['s','Do I need to learn Italian?','No, not for an English-taught course. Basic Italian helps with part-time jobs and daily life.'],
+ ['s','Can I go with backlogs or a gap year?','Often yes. Italian universities look at your whole profile. We help you explain the gap in your SOP.'],
+ ['s','Can I work while studying?','Yes, up to 20 hours a week on a student permit. Do not count on it to pay tuition.'],
+ ['s','Can I stay after my degree?','Yes. You can stay up to 12 months to look for a job, then change to a work permit.'],
+ ['s','What is IMAT?','The entrance test for English medicine at public universities. Seats are limited, so start preparing 4 to 6 months early.'],
+ ['s','Is vegetarian food easy to find?','Yes. Italian food has many vegetarian dishes, and big cities have Indian grocery shops.'],
+ ['p','Is Italy safe for my child?',"Italy's university cities are generally safe, with large student populations and Indian communities. We help find verified housing before your child flies."],
+ ['p','What is the total cost?','Usually about ₹10 to 14 lakh a year at a public university, all included. With the DSU scholarship it can fall a long way. Use the calculator above for your city.'],
+ ['p','Can we take an education loan?','Yes. Most Indian banks and NBFCs give education loans for Italy. Collateral rules depend on the amount. We provide the admission and cost letters banks ask for.'],
+ ['p','How much money must we show for the visa?',"About ₹10.2 lakh (€10,180) a year in the student's or a parent's bank account, unless a scholarship covers it."],
+ ['p','Will we know what is happening?',"Yes. Parents can join the WhatsApp group for the student's file, and every step and payment is shared in writing."],
+ ['p','Do you take commission from universities?','Public universities do not pay us. If a private institution ever pays a commission, we tell you in writing, and it never changes our advice.']];
+let FG='s';
+const renderF=()=>{$('#faql').innerHTML=FQ.filter(q=>q[0]===FG).map((q,i)=>`<details${i===0?' open':''}><summary>${q[1]}</summary><p>${q[2]}</p></details>`).join('')};
+$('#fqf').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;FG=c.dataset.g;$('#fqf').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderF()});
+renderF();
+const ld=document.createElement('script');ld.type='application/ld+json';
+ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":FQ.map(q=>({"@type":"Question","name":q[1],"acceptedAnswer":{"@type":"Answer","text":q[2]}}))});document.head.appendChild(ld);
+
+const lead=()=>`Hi Andiamo, please book my free call.\nName: ${$('#lname').value.trim()}\nCity: ${$('#lcity').value.trim()||'-'}\nCourse: ${$('#llevel').value} in ${$('#lfield').value}\nIntake: ${$('#lintake').value}\nI am: ${$('#lwho').value}`;
+const upd=()=>{$('#lsend').href=waLink(lead());$('#lsend').rel='noopener'};
+$('#lead').addEventListener('input',upd);upd();
+$('#lsend').addEventListener('click',e=>{const er=$('#lerr');if(!$('#lname').value.trim()){e.preventDefault();er.textContent=isHi()?'कृपया पहले अपना नाम लिखें, ताकि हम आपको नाम से जवाब दे सकें।':'Add your name first, so we can reply to you by name.';er.classList.add('on');$('#lname').focus()}else er.classList.remove('on')});
+$('#lead').addEventListener('submit',e=>e.preventDefault());
+$('#livewa').href=waLink('Hi Andiamo, please reserve my free seat in the Sunday live session on studying in Italy.');$('#livewa').rel='noopener';
+
+const HI={
+"Costs":"खर्च","Universities":"यूनिवर्सिटी","Steps":"स्टेप्स","Why trust us":"भरोसा क्यों","FAQ":"सवाल-जवाब","Get my free plan":"मेरा फ्री प्लान","Get my free Italy plan":"मेरा फ्री इटली प्लान पाएँ","or chat on WhatsApp":"या WhatsApp पर बात करें","Ask us on WhatsApp":"WhatsApp पर पूछें","Send on WhatsApp":"WhatsApp पर भेजें","Send my plan on WhatsApp":"मेरा प्लान WhatsApp पर भेजें","Get help with the rest":"बाकी में मदद लें","Reserve my free seat":"मेरी फ्री सीट बुक करें",
+"A European degree from about ₹10 lakh a year, all in":"यूरोपियन डिग्री, सब मिलाकर लगभग ₹10 लाख साल से",
+"Italy's public universities charge by family income, and the DSU scholarship can cut the cost further. Find out in 2 minutes if you qualify, where you could study and what it will cost you.":"इटली की सरकारी यूनिवर्सिटी परिवार की आय के हिसाब से फीस लेती हैं, और DSU स्कॉलरशिप खर्च और कम कर सकती है। 2 मिनट में जानें कि आप योग्य हैं या नहीं, कहाँ पढ़ सकते हैं और कितना खर्च होगा।",
+"days until 31 January 2027, when several universities close their first round for September 2027.":"दिन बचे हैं 31 जनवरी 2027 तक, जब कई यूनिवर्सिटी सितंबर 2027 का पहला राउंड बंद करती हैं।",
+"Example plan":"उदाहरण प्लान","Course":"कोर्स","Cost a year":"सालाना खर्च","University":"यूनिवर्सिटी","DSU chance":"DSU मौका","Intake":"इनटेक","Public":"सरकारी","Private":"प्राइवेट",
+"yearly tuition at most public universities, set by family income":"ज़्यादातर सरकारी यूनिवर्सिटी की सालाना फीस, परिवार की आय के हिसाब से","DSU scholarship a year, plus free tuition, for eligible families":"DSU स्कॉलरशिप हर साल, साथ में फीस माफ़, योग्य परिवारों के लिए","(€10,180) a year in funds to show for the student visa":"(€10,180) सालाना फंड, स्टूडेंट वीज़ा के लिए दिखाने होते हैं",
+"Your free Italy plan in 2 minutes":"2 मिनट में आपका फ्री इटली प्लान","Five taps. No sign-up. You get your plan as a ticket, ready to send to us on WhatsApp.":"पाँच टैप, कोई साइन-अप नहीं। आपको अपना प्लान एक टिकट की तरह मिलेगा, जिसे आप WhatsApp पर भेज सकते हैं।",
+"Where you fit:":"आप कहाँ फिट हैं:","the universities that suit your marks and subject.":"आपके अंकों और विषय के हिसाब से यूनिवर्सिटी।","What it costs:":"कितना खर्च:","your yearly cost in rupees, with and without DSU.":"रुपयों में सालाना खर्च, DSU के साथ और बिना।","What to do next:":"आगे क्या करें:","the first steps for your profile, such as IELTS or IMAT.":"आपकी प्रोफ़ाइल के पहले कदम, जैसे IELTS या IMAT।",
+"What do you want to study?":"आप क्या पढ़ना चाहते हैं?","Bachelor's degree":"बैचलर डिग्री","after 12th":"12वीं के बाद","Master's degree":"मास्टर्स डिग्री","after graduation":"ग्रेजुएशन के बाद","Medicine (MBBS)":"मेडिसिन (MBBS)","after 12th, with IMAT exam":"12वीं के बाद, IMAT परीक्षा के साथ","Which subject?":"कौन सा विषय?","Engineering, IT or data":"इंजीनियरिंग, IT या डेटा","Business, management or economics":"बिज़नेस, मैनेजमेंट या इकोनॉमिक्स","Design or architecture":"डिज़ाइन या आर्किटेक्चर","Science, arts or social science":"साइंस, आर्ट्स या सोशल साइंस","Your marks in your last exam?":"आपकी पिछली परीक्षा में अंक?","75% or more":"75% या ज़्यादा","or CGPA 7.5+":"या CGPA 7.5+","60 to 75%":"60 से 75%","or CGPA 6 to 7.5":"या CGPA 6 से 7.5","Below 60%":"60% से कम","or CGPA below 6":"या CGPA 6 से कम","Your English test?":"आपका इंग्लिश टेस्ट?","IELTS 6 or more":"IELTS 6 या ज़्यादा","or TOEFL, PTE, Duolingo":"या TOEFL, PTE, Duolingo","Not taken yet":"अभी नहीं दिया","planning to take it":"देने की योजना है","No test":"कोई टेस्ट नहीं","studied in English medium":"इंग्लिश मीडियम से पढ़ाई","Your family's yearly income?":"परिवार की सालाना आय?","Below ₹5 lakh":"₹5 लाख से कम","₹5 to 15 lakh":"₹5 से 15 लाख","₹15 to 30 lakh":"₹15 से 30 लाख","Above ₹30 lakh":"₹30 लाख से ज़्यादा","← Back":"← पीछे","Start again":"फिर से शुरू करें",
+"Strong fit for Italy":"इटली के लिए बहुत अच्छा मौका","Good fit for Italy":"इटली के लिए अच्छा मौका","Possible fit for Italy":"इटली में मौका है","Your marks suit most public universities, including the top ones.":"आपके अंक ज़्यादातर सरकारी यूनिवर्सिटी के लिए सही हैं, टॉप वाली भी।","Many public universities will consider you. We pick the ones where you are strongest.":"कई सरकारी यूनिवर्सिटी आपको लेंगी। हम वो चुनते हैं जहाँ आपका मौका सबसे अच्छा है।","Some good universities still accept you. Choosing carefully matters a lot.":"कुछ अच्छी यूनिवर्सिटी अभी भी आपको लेती हैं। सही चुनाव बहुत ज़रूरी है।","High":"ज़्यादा","Good":"अच्छा","Possible":"संभव","Low":"कम","Your next steps":"आपके अगले कदम","A rough guide based on typical rules. Your free call gives you an exact plan.":"यह आम नियमों पर आधारित अनुमान है। फ्री कॉल में आपको सटीक प्लान मिलेगा।",
+"What it will really cost, month by month":"असल में कितना खर्च होगा, महीने के हिसाब से","Pick a city. Everything is in rupees, at ₹100 to the euro. Public tuition is shown for a typical middle-income family.":"शहर चुनें। सब कुछ रुपयों में है, ₹100 = 1 यूरो। सरकारी फीस एक आम मध्यम-आय परिवार के हिसाब से है।","City":"शहर","Where you live":"कहाँ रहेंगे","Shared flat":"शेयर्ड फ्लैट","Student hostel":"स्टूडेंट हॉस्टल","Own studio":"अपना स्टूडियो","I get the full DSU scholarship":"मुझे पूरी DSU स्कॉलरशिप मिलेगी","Your cost per month":"आपका महीने का खर्च","Tuition":"फीस","Rent":"किराया","Food":"खाना","Travel and phone":"आना-जाना और फोन","Visa and insurance":"वीज़ा और इंश्योरेंस","DSU cash grant":"DSU कैश ग्रांट",
+"The DSU scholarship, in plain words":"DSU स्कॉलरशिप, आसान भाषा में","Quick DSU check":"DSU की जल्दी जाँच","Family income a year (₹ lakh)":"परिवार की सालाना आय (₹ लाख)","Savings and property (₹ lakh)":"बचत और संपत्ति (₹ लाख)","People in family":"परिवार में लोग",
+"Universities Indian students choose":"भारतीय छात्रों की पसंदीदा यूनिवर्सिटी","Real campuses and the usual yearly tuition for non-EU students.":"असली कैंपस और नॉन-EU छात्रों की आम सालाना फीस।","All":"सभी","Engineering & IT":"इंजीनियरिंग और IT","Business":"बिज़नेस","Design":"डिज़ाइन","Medicine":"मेडिसिन","Science & arts":"साइंस और आर्ट्स",
+"Six steps from India to Italy, and what we do in each":"भारत से इटली तक 6 कदम, और हर कदम में हमारी मदद","Start 10 to 12 months before you fly. Tick documents as you get them; your ticks stay saved on this phone.":"जाने से 10-12 महीने पहले शुरू करें। डॉक्यूमेंट मिलते ही टिक करें; आपके टिक इसी फोन में सेव रहते हैं।","Words you will hear, in one line each":"नए शब्द, एक-एक लाइन में",
+"Why trust a new consultancy?":"नई कंसल्टेंसी पर भरोसा क्यों करें?","We are new and we say so. Instead of reviews we cannot show yet, here is what we promise in writing.":"हम नए हैं और यह खुलकर कहते हैं। जो रिव्यू अभी हमारे पास नहीं हैं, उनकी जगह ये वादे हम लिखित में देते हैं।","Free call before any payment":"पैसे से पहले फ्री कॉल","Pay most of our fee after admission":"ज़्यादातर फीस एडमिशन के बाद","Start fee back if no admission":"एडमिशन नहीं तो शुरुआती फीस वापस","Fees in a signed agreement":"फीस साइन किए हुए एग्रीमेंट में","Your accounts stay yours":"आपके अकाउंट आपके ही रहेंगे","Official sources with every deadline":"हर डेडलाइन के साथ आधिकारिक लिंक","Our fees: a small start, the rest after admission":"हमारी फीस: छोटी शुरुआत, बाकी एडमिशन के बाद","Check us before you pay":"पैसे देने से पहले हमें जाँचें","How to spot a fake consultant":"नकली कंसल्टेंट को कैसे पहचानें","Most chosen":"सबसे ज़्यादा चुना गया","Now":"अभी","After admission":"एडमिशन के बाद",
+"Questions students and parents ask":"छात्रों और माता-पिता के सवाल","Students":"छात्र","Parents":"माता-पिता",
+"Start with your free plan, or talk to us":"फ्री प्लान से शुरू करें, या हमसे बात करें","Send your details on WhatsApp":"अपनी जानकारी WhatsApp पर भेजें","Your name":"आपका नाम","Your city":"आपका शहर","I want to study":"मैं पढ़ना चाहता/चाहती हूँ","Subject":"विषय","When":"कब","I am":"मैं हूँ","The student":"छात्र","A parent":"माता/पिता"};
+const tn=new Set();
+const tr=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!/SCRIPT|STYLE/.test(n.parentElement.tagName)?1:2});let n;
+ while(n=w.nextNode()){const raw=n.__en??n.nodeValue,k=raw.trim();if(HI[k]){if(n.__en==null)n.__en=raw;n.nodeValue=raw.replace(k,HI[k]);tn.add(n)}}};
+const untr=()=>{tn.forEach(n=>{if(n.__en!=null)n.nodeValue=n.__en});tn.clear()};
+const mo=new MutationObserver(ms=>{if(!isHi())return;ms.forEach(m=>m.addedNodes.forEach(a=>{if(a.nodeType===1)tr(a);else if(a.parentElement)tr(a.parentElement)}))});
+mo.observe(document.body,{childList:true,subtree:true});
+const setLang=l=>{document.documentElement.lang=l==='hi'?'hi':'en-IN';if(l==='hi')tr(document.body);else untr();
+  $('#lang').textContent=l==='hi'?'English':'हिंदी';$('#lang').lang=l==='hi'?'en':'hi';rUpd();calc();renderU();if(qi<steps().length)drawQ();try{localStorage.setItem('andiamo-lang',l)}catch(_){}};
+{const bar=$('.mbar'),seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.classList.toggle('off',seen.size>0)},{threshold:.15});['#plan','#final'].forEach(i=>io.observe($(i)))}
+$('#lang').addEventListener('click',()=>setLang(isHi()?'en':'hi'));
+{let l='en';try{l=localStorage.getItem('andiamo-lang')||'en'}catch(_){}if(l==='hi')setLang('hi');}
+
+const CR=[{"what": "Hero, Florence", "title": "Panorama di Firenze centro visto dal Piazzale Michelangelo.jpg", "artist": "PROPOLI87", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Panorama_di_Firenze_centro_visto_dal_Piazzale_Michelangelo.jpg"}, {"what": "Politecnico di Milano", "title": "Polimi Leonardo campus main building.jpg", "artist": "NuclearNiranjan", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Polimi_Leonardo_campus_main_building.jpg"}, {"what": "Politecnico di Torino", "title": "Politecnico di Torino.JPG", "artist": "Ravanellidiciamo", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Politecnico_di_Torino.JPG"}, {"what": "University of Bologna", "title": "Archiginnasio di Bologna.jpg", "artist": "Anita.malina", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Archiginnasio_di_Bologna.jpg"}, {"what": "Sapienza University of Rome", "title": "La Sapienza Università di Roma.jpg", "artist": "Góngora", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:La_Sapienza_Universit%C3%A0_di_Roma.jpg"}, {"what": "University of Padova", "title": "Palazzo Bo (Padua).jpg", "artist": "Didier Descouens", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Bo_(Padua).jpg"}, {"what": "University of Milan", "title": "Ca' Granda, Milan, Cortile crociera 1.JPG", "artist": "Luca Borghi", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Ca%27_Granda,_Milan,_Cortile_crociera_1.JPG"}, {"what": "University of Pisa", "title": "Entrance（Università di Pisa）.JPG", "artist": "Draupnir3", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Entrance%EF%BC%88Universit%C3%A0_di_Pisa%EF%BC%89.JPG"}, {"what": "Trento", "title": "Trento-panorama canton.jpg", "artist": "Matteo Ianeselli", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Trento-panorama_canton.jpg"}, {"what": "University of Pavia", "title": "Cortile delle statue Università di Pavia.jpg", "artist": "F125d", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cortile_delle_statue_Universit%C3%A0_di_Pavia.jpg"}, {"what": "University of Florence", "title": "Universita Piazza San Marco.jpg", "artist": "Ricardalovesmonuments", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Universita_Piazza_San_Marco.jpg"}, {"what": "University of Naples Federico II", "title": "Università di Napoli verso il Corso Umberto I.jpg", "artist": "Pietro Paolo Quaglia", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A0_di_Napoli_verso_il_Corso_Umberto_I.jpg"}, {"what": "Bocconi University", "title": "Università degli studi Luigi Bocconi - Milano.jpg", "artist": "Fcarbonara", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Universit%C3%A0_degli_studi_Luigi_Bocconi_-_Milano.jpg"}, {"what": "LUISS", "title": "LUISS sede centrale Via Pola.jpeg", "artist": "Carlo Dani", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:LUISS_sede_centrale_Via_Pola.jpeg"}, {"what": "Università Cattolica", "title": "Ingresso della Università Cattolica di Milano visto da piazza Sant'Ambrogio; a sinistra la caserma Garibaldi.jpg", "artist": "Paolobon140", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ingresso_della_Universit%C3%A0_Cattolica_di_Milano_visto_da_piazza_Sant%27Ambrogio;_a_sinistra_la_caserma_Garibaldi.jpg"}, {"what": "Humanitas University", "title": "Innovation building humanitas University.jpg", "artist": "Marcuscalabresus", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Innovation_building_humanitas_University.jpg"}, {"what": "NABA and IED card", "title": "Navigli (27105017476).jpg", "artist": "Matteo Garza from Gravellona Lomellina, Italy", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Navigli_(27105017476).jpg"},{"what": "Turin city card", "title": "Piazza Castello Turin Italy 27-12-2021.jpg", "artist": "Jeanne Griffin", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Piazza_Castello_Turin_Italy_27-12-2021.jpg"}, {"what": "Milan city card", "title": "Milano, Duomo with Milan Cathedral and Galleria Vittorio Emanuele II, 2016.jpg", "artist": "Steffen Schmitz", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"}];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#credits').innerHTML=CR.map(c=>`<li>${esc(c.what)}: <a href="${esc(c.page)}" rel="noopener">${esc(c.title)}</a> by ${esc(c.artist)}, ${esc(c.lic)}, via Wikimedia Commons</li>`).join('');
+}
+</script>
+</body>
+</html>
