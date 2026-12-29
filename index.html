@@ -109,7 +109,9 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{max-width:100%;display:block
 .story .cap{display:block;visibility:hidden}
 .cap h2{font-size:clamp(32px,4.6vw,58px)}
 .cap p{margin:12px auto 0;font-size:19px;max-width:56ch;color:var(--text)}
-.story :is(.open,.cap) :is(h1,h2,.lede,p){text-shadow:0 0 14px var(--paper),0 0 14px var(--paper),0 0 5px var(--paper)}
+.story :is(.open,.cap){opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .26s,transform .3s,visibility 0s .26s}
+.story :is(.open,.cap).on{opacity:1;visibility:visible;transform:none;transition:opacity .32s,transform .36s,visibility 0s}
+.story .hint{transition:opacity .2s,visibility .2s}.story .hint.gone{opacity:0;visibility:hidden}
 .cap.last .btn{margin-top:20px}
 .story .cap{--t:clamp(92px,13vh,130px);height:calc(var(--sv) - var(--t))}
 .cap.last .slot0{position:absolute;right:0;bottom:30px;width:min(500px,42vw)}
@@ -304,7 +306,7 @@ input[type=tel]{font:17px var(--sans);min-height:50px;padding:0 14px;border-radi
 .namepage .np{margin:0;font-size:17px;font-weight:600;line-height:1.4;max-width:none}.get{list-style:none;margin:10px 0 14px;padding:0;font-size:16px}.get li{padding:3px 0 3px 26px;position:relative}.get li::before{content:"";position:absolute;left:4px;top:9px;width:11px;height:6px;border:solid var(--go);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .namepage .fine{font-size:13px;line-height:1.45;color:var(--muted);margin:10px 0 0;max-width:none}
 .done h3{font:600 27px/1.15 var(--serif);margin:0 0 8px}.done p{font-size:16px;margin:0 0 14px;max-width:none}.done .btn+.btn{margin-top:10px}.done:focus{outline:0}
-.story .namepage :is(p,h3){text-shadow:none}
+
 .story .cap.last{max-width:none;margin:0;pointer-events:none}.story .cap.last>*{pointer-events:auto}
 .story .namepage{position:absolute;right:0;bottom:28px;width:min(410px,42vw)}
 .tags{display:none}
@@ -899,6 +901,6 @@ const CR=[{"what": "Hero, Florence", "title": "Panorama di Firenze centro visto 
 $('#credits').innerHTML=CR.map(c=>`<li>${esc(c.what)}: <a href="${esc(c.page)}" rel="noopener">${esc(c.title)}</a> by ${esc(c.artist)}, ${esc(c.lic)}, via Wikimedia Commons</li>`).join('');
 }
 </script>
-<script type="module" src="js/book.js"></script>
+<script type="module" src="js/book.js?v=20261229"></script>
 </body>
 </html>

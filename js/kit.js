@@ -29,7 +29,7 @@ export const batch=()=>{const B=[],R=[],L=[];const b={
 export const tree=(x,z,s=1,to,c=0x6f8f72)=>{const g=new T.Group();mesh(new T.CylinderGeometry(.22,.3,3.4,6),0x7a6a58,0,1.6,0,g);mesh(new T.IcosahedronGeometry(2,1),mat(c,{flatShading:true}),0,4.6,0,g);g.position.set(x,0,z);g.scale.setScalar(s);to?.add(g);return g};
 export const cypress=(x,z,s=1,to)=>{const m=mesh(new T.ConeGeometry(1.25,10,8),mat(0x4d6b56,{flatShading:true}),x,5.2*s,z,to);m.scale.setScalar(s);return m};
 /* text drawn once onto a plane */
-export const text=(lines,w,h,{bg=null,fg='#12152b',size=.5,font='600 {}px "Bodoni Moda",Georgia,serif'}={})=>{const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d'),x=new T.CanvasTexture(c);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;
+export const text=(lines,w,h,{bg=null,fg='#12152b',size=.5,font='600 {}px "Bodoni Moda",Georgia,serif'}={})=>{const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d'),x=new T.CanvasTexture(c);x.colorSpace=T.SRGBColorSpace;x.anisotropy=16;
  const go=()=>{g.clearRect(0,0,c.width,c.height);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height)}g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';const A=[].concat(lines),s=c.height*size/A.length;A.forEach((t,i)=>{const z=i&&A.length>1?s*.72:s;g.font=font.replace('{}',z);const m=g.measureText(t).width,k=Math.min(1,c.width*.92/m);g.font=font.replace('{}',z*k);g.fillText(t,c.width/2,c.height*(i+.55)/A.length)});x.needsUpdate=true};
  go();fontsReady.then(go);const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:x,transparent:!bg}));m.renderOrder=2;m.userData.set=t=>{lines=t;go()};return m};
 export const fontsReady=document.fonts?Promise.all(['600 90px "Bodoni Moda"','700 90px Figtree','700 90px Mukta'].map(f=>document.fonts.load(f,'Aआ'))).catch(()=>{}):Promise.resolve();
@@ -66,26 +66,39 @@ export function play(build){
  if(!sheet&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  try{R=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:sheet})}catch(_){return}
  root.classList.add('story');
- const small=innerWidth<700;R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.6:2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
- const S=new T.Scene();S.background=new T.Color(PAPER);S.fog=new T.Fog(PAPER,70,260);const cam=new T.PerspectiveCamera(37,1,.2,1200);S.add(new T.HemisphereLight(0xffffff,0xd9d6cc,2.3));
- const sun=new T.DirectionalLight(0xfff3e2,2.1);sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);sun.shadow.bias=-.0008;sun.shadow.normalBias=.12;S.add(sun,sun.target);
+ const small=innerWidth<700;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const S=new T.Scene();S.background=new T.Color(PAPER);S.fog=new T.Fog(PAPER,70,260);const cam=new T.PerspectiveCamera(37,1,5,1200);S.add(new T.HemisphereLight(0xffffff,0xd9d6cc,2.3));
+ const sun=new T.DirectionalLight(0xfff3e2,2.1);sun.castShadow=true;sun.shadow.mapSize.setScalar(2048);sun.shadow.bias=-.0008;sun.shadow.normalBias=.12;S.add(sun,sun.target);
  const caps=[...root.querySelectorAll('[data-a]')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b})),hint=root.querySelector('.hint'),fn=build(S,root);let W=0;
  const draw=(p,t)=>{const tall=cam.aspect<1,f=fn(p,t,tall,cam.aspect);cam.position.set(...f.pos);cam.fov=f.fov;cam.updateProjectionMatrix();cam.lookAt(...f.look);S.fog.near=f.near;S.fog.far=f.far;
   const k=f.shadow;if(k!==W){W=k;Object.assign(sun.shadow.camera,{left:-k,right:k,top:k,bottom:-k,near:1,far:k*4});sun.shadow.camera.updateProjectionMatrix()}sun.position.set(-k*.75,k*1.3,k*.85);
-  caps.forEach(c=>{const on=c.a<=0?1:sm(c.a,c.a+.014,p),off=c.b>=1?0:sm(c.b-.014,c.b,p),o=on*(1-off);c.e.style.opacity=o;c.e.style.visibility=o<.02?'hidden':'visible';c.e.style.transform=`translateY(${20*(1-on)-20*off}px)`});
-  hint.style.opacity=1-sm(.01,.03,p);hint.style.visibility=p>.03?'hidden':'visible';R.render(S,cam)};
+  /* words fade by time, not by scroll, so they are never left half visible */
+  caps.forEach(c=>c.e.classList.toggle('on',p>=c.a&&(p<c.b||c.b>=1)));hint.classList.toggle('gone',p>.034);R.render(S,cam)};
  if(sheet){window.sheet=async(w,h,cols,ps,cw)=>{await fontsReady;await new Promise(r=>setTimeout(r,200));R.setPixelRatio(1);R.setSize(w,h,false);cam.aspect=w/h;const c=document.createElement('canvas'),ch=Math.round(cw*h/w);c.width=cols*cw;c.height=Math.ceil(ps.length/cols)*ch;const g=c.getContext('2d');ps.forEach((p,i)=>{draw(p,1.3);g.drawImage(canvas,i%cols*cw,Math.floor(i/cols)*ch,cw-4,ch-4)});document.body.replaceChildren(c);return R.info.render.calls+' calls '+R.info.render.triangles};return}
  /* frame the scene for the part of the screen that is always visible; phones get extra picture below, for when the address bar hides */
- let vw=0,vh=0,sv=0;const safe=root.querySelector('.safe'),size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight,s=safe.offsetHeight||h;if(!w||w===vw&&h===vh&&s===sv)return;vw=w;vh=h;sv=s;R.setSize(w,h,false);cam.aspect=w/s;cam.setViewOffset(w,s,0,0,w,h)};
+ /* sharpness: draw at the screen's own resolution. If a phone can't keep up while scrolling, draw a little smaller during the
+    movement only, and go back to full sharpness as soon as it rests. */
+ const full=Math.min(devicePixelRatio||1,small?3:2),steps=[1,.75,.56];let lvl=0,rest=false,ratio=full,ft=[],was=0,settled=false;
+ const setRatio=()=>{const r=rest?full:Math.max(Math.min(full,1.25),full*steps[lvl]);if(r!==ratio){ratio=r;R.setPixelRatio(r)}};
+ const pace=ms=>{if(settled||rest){ft=[];return}if(ms>0&&ms<200)ft.push(ms);if(ft.length<28)return;const m=ft.sort((a,b)=>a-b)[14];ft=[];if(was&&m>was*.88){lvl--;settled=true;was=0}else if(m>25&&lvl<2){was=m;lvl++}else was=0;setRatio()};
+ R.setPixelRatio(ratio);let vw=0,vh=0,sv=0;const safe=root.querySelector('.safe'),size=()=>{const q=canvas.getBoundingClientRect(),w=q.width,h=q.height,s=safe.getBoundingClientRect().height||h;if(!w||w===vw&&h===vh&&s===sv)return;vw=w;vh=h;sv=s;R.setSize(w,h,false);cam.aspect=w/s;cam.setViewOffset(w,s,0,0,w,h)};
  /* a phone on its side is too short for the book: show the plain page until it is turned back */
- const typing=()=>/INPUT|SELECT/.test(document.activeElement?.tagName),fit=()=>{if(dead||typing())return;const on=innerHeight>=440||innerHeight>innerWidth;if(on===root.classList.contains('story'))return;root.classList.toggle('story',on);if(!on)caps.forEach(c=>c.e.removeAttribute('style'));read();ask()};
+ const typing=()=>/INPUT|SELECT/.test(document.activeElement?.tagName),fit=()=>{if(dead||typing())return;const on=innerHeight>=440||innerHeight>innerWidth;if(on===root.classList.contains('story'))return;root.classList.toggle('story',on);read();ask()};
  let cur=-1,last=0,live=true,queued=false,dead=false;
  /* while someone types, the book holds still, even if a phone keyboard moves the page */
- const goal=()=>{const f=document.activeElement;if(f&&f.id==='nphone'||f&&f.id==='nname')return 1;const b=root.getBoundingClientRect();return clamp(-b.top/(b.height-(vh||innerHeight)))};
+ const raw=()=>{const f=document.activeElement;if(f&&f.id==='nphone'||f&&f.id==='nname')return 1;const b=root.getBoundingClientRect();return clamp(-b.top/(b.height-(vh||innerHeight)))};
+ const goal=()=>fn.turn(raw());
  const read=()=>document.body.classList.toggle('instory',root.classList.contains('story')&&root.getBoundingClientRect().bottom>innerHeight*.98);
  const ask=()=>{if(!queued&&live&&root.classList.contains('story')&&!dead&&!document.hidden){queued=true;requestAnimationFrame(tick)}};
- const tick=ms=>{queued=false;if(!live||dead||!root.classList.contains('story'))return;size();const dt=Math.min(.3,(ms-last)/1000||.016),g=goal();last=ms;cur=cur<0?g:cur+(g-cur)*(1-Math.exp(-dt*7));draw(cur,ms/1000);ask()};
+ let still=0,odd=false;
+ const tick=ms=>{queued=false;if(!live||dead||!root.classList.contains('story'))return;const gap=ms-last,dt=clamp(gap/1000||.016,.001,.3),g=goal(),d=cur<0?0:g-cur;
+  still=Math.abs(d)<.0006?still+gap:0;const r=still>160,was=ratio;if(r!==rest){rest=r;setRatio()}
+  /* at rest only small things move, so half the frames are enough and the phone stays cool */
+  odd=!odd;if(rest&&odd&&small&&gap<24&&was===ratio){ask();return}
+  pace(gap);last=ms;size();const max=(.13+Math.max(0,Math.abs(d)-.12)*3)*dt;cur=cur<0?g:cur+clamp(d*(1-Math.exp(-dt*9)),-max,max);draw(cur,ms/1000);ask()};
  addEventListener('scroll',read,{passive:true});addEventListener('resize',()=>{fit();read()});document.addEventListener('visibilitychange',ask);
- canvas.addEventListener('webglcontextlost',()=>{dead=true;root.classList.remove('story');document.body.classList.remove('instory');caps.forEach(c=>c.e.removeAttribute('style'))});
+ /* phones may drop the picture while the browser is in the background: wait for it, and only then fall back to the plain page */
+ let gone=0;canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;const wait=()=>{if(!dead)return;if(document.hidden){gone=setTimeout(wait,3000);return}root.classList.remove('story');read()};gone=setTimeout(wait,3000)});
+ canvas.addEventListener('webglcontextrestored',()=>{clearTimeout(gone);dead=false;vw=0;fit();read();ask()});
  new IntersectionObserver(e=>{live=e[0].isIntersecting;ask()}).observe(root);fit();read();ask();
  if(location.hash.length>1&&location.hash!=='#home')document.getElementById(location.hash.slice(1))?.scrollIntoView()}
